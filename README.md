@@ -1,33 +1,33 @@
-# XVLESS — VLESS + Reality Link Generation (Public)
+# XVLESS — генерация VLESS + Reality ссылок (публично)
 
-This repository **only** shows how a VLESS + Reality link is constructed.
-It does **not** contain any private server data, tokens, or infrastructure details.
+Этот репозиторий **только** показывает, как формируется ссылка VLESS + Reality.
+Он **не** содержит приватных данных сервера, токенов или деталей инфраструктуры.
 
-## What this proves
-- The client uses **VLESS + Reality** parameters in the share link
-- Traffic is encrypted by the Reality transport; the server and client perform a secure handshake
-- The link does not expose your internal traffic or private keys
+## Что это показывает
+- Клиент использует параметры **VLESS + Reality** в share‑ссылке
+- Reality обеспечивает шифрование и безопасный рукопожатие между клиентом и сервером
+- Ссылка не раскрывает ваши приватные данные или содержимое трафика
 
-## What is NOT included
-- No server IPs/domains
-- No private keys
-- No X-UI endpoints
-- No bot logic or product internals
+## Чего здесь НЕТ
+- Нет IP/доменных имён реальных серверов
+- Нет приватных ключей
+- Нет X‑UI endpoints
+- Нет кода бота или продуктовой логики
 
-## How link generation works
-The link follows this format:
+## Как устроена ссылка
+Ссылка имеет формат:
 
 ```
 vless://<UUID>@<HOST>:<PORT>?type=tcp&security=reality&pbk=<PUBLIC_KEY>&fp=chrome&sni=<SERVER_NAME>&sid=<SHORT_ID>&spx=/#[remark]
 ```
 
-Key parameters:
-- `pbk` — server public key (safe to share)
-- `sid` — short id for Reality
-- `sni` — server name for TLS handshake
-- `fp` — TLS fingerprint (e.g., `chrome`)
+Ключевые параметры:
+- `pbk` — публичный ключ сервера (его можно публиковать)
+- `sid` — short id для Reality
+- `sni` — имя сервера для TLS‑рукопожатия
+- `fp` — TLS‑fingerprint (например, `chrome`)
 
-## Example usage
+## Пример использования
 
 ```
 python3 generate_link.py \
@@ -40,7 +40,7 @@ python3 generate_link.py \
   --remark "XVLESS"
 ```
 
-Or via environment variables:
+Или через переменные окружения:
 
 ```
 export VLESS_UUID="00000000-0000-0000-0000-000000000000"
